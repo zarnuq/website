@@ -4,9 +4,9 @@ description: "Cybersecurity student at Penn State. Red teamer, CTF competitor, c
 
 ## Summary
 
-Cybersecurity student at Penn State, B.S. in Cybersecurity Analytics & Operations (3.81 GPA), on the Robert C. Jubelirer Trustee Scholarship. Red Team member and Cloud Systems Administrator for Penn State CCSO. I run authorized pentests against Penn State-affiliated orgs and build the lab infrastructure members train on. DOE CyberForce traveling team. TA for CYBER 100 (60 students).
+Penn State cybersecurity student who runs authorized pentests with CCSO's Red Team and builds the lab infrastructure its members train on.
 
-I work on [reach](/projects/#reach), a tiling Wayland compositor in Zig, and [lazygentoo](/projects/#lazygentoo), an Ansible-driven Gentoo installer with LUKS full-disk encryption, Secure Boot enrollment, and TPM2 auto-unlock. I run a five-node Proxmox [homelab](/homelab/) with a Kubernetes cluster deployed via OpenTofu.
+B.S. in Cybersecurity Analytics & Operations (3.81 GPA) on the Robert C. Jubelirer Trustee Scholarship, and a TA for CYBER 100. Outside class I write [reach](/projects/#reach), a tiling Wayland compositor in Zig, and [lazygentoo](/projects/#lazygentoo), an Ansible-driven Gentoo installer, and run a five-node Proxmox [homelab](/homelab/) with Kubernetes on top.
 
 ## Key results
 
