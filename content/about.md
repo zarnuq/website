@@ -11,23 +11,23 @@ supporting 60 students in CYBER 100.
 
 ## What I work on
 
-**Security.** Penetration testing, vulnerability assessment, log analysis, and system hardening —
-practiced both in coursework and across 20+ competitive events with Penn State's Competitive Cyber
-Security Organization. As a member of CCSO's Red Team I also run authorized penetration tests for
-Penn State–affiliated organizations.
+Most of my security work happens with Penn State's Competitive Cyber Security Organization (CCSO).
+I've competed in 20+ events with the club, and on its Red Team I run authorized penetration tests
+for Penn State-affiliated organizations.
 
-**Infrastructure.** As Cloud Systems Administrator for CCSO, I build the environments other members
-break and defend: intentionally vulnerable routers, Linux servers, and Windows hosts, configured
-with Ansible and deployed on OpenStack via Heat templates with Ceph storage. At home I run a
-Proxmox [homelab](/homelab/) where I build Kubernetes clusters from the VMs up.
+I'm also CCSO's Cloud Systems Administrator. I set up the labs other members attack and defend:
+vulnerable routers, Linux servers and Windows hosts, configured with Ansible and deployed on
+OpenStack with Heat templates and Ceph storage. At home I run a Proxmox [homelab](/homelab/) with a
+Kubernetes cluster on it.
 
-**Linux, deeply.** I run Gentoo. That habit turned into [lazygentoo](/projects/), an installer that
-automates LUKS full-disk encryption, custom kernel builds, Secure Boot signing, and TPM2 auto-unlock
-bound to PCR 7 — and into [reach](/projects/), a tiling Wayland window manager I wrote in Zig on top
-of the river compositor.
+My daily system is Gentoo, and a couple of side projects came out of that.
+[lazygentoo](/projects/#lazygentoo) is an installer that sets up LUKS encryption, a custom kernel,
+Secure Boot signing and TPM2 auto-unlock. [reach](/projects/#reach) is a tiling Wayland window
+manager in Zig, built on the river compositor.
 
 ## Contact
 
 - **Email:** [mta5459@psu.edu](mailto:mta5459@psu.edu)
 - **GitHub:** [@zarnuq](https://github.com/zarnuq)
+- **LinkedIn:** [Miles Alford](https://www.linkedin.com/in/miles-alford-081b48380/)
 - **Location:** State College, PA

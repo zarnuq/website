@@ -1,0 +1,39 @@
+{{- /* Images render as numbered evidence figures; the alt text doubles as the caption.
+       Clicking opens the full image in a native popover, so no JavaScript is needed. */ -}}
+{{- $src := .Destination -}}
+{{- $w := "" }}{{ $h := "" -}}
+{{- $file := path.Join "static" $src -}}
+{{- if and (strings.HasPrefix $src "/") (fileExists $file) -}}
+  {{- with images.Config $file }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
+{{- end -}}
+{{- $id := printf "fig-%d" .Ordinal -}}
+{{- /* Front matter `hotspots.<file>` outlines parts of the image; spot N links to row N
+       of the page's table (ids from render-table.html), and hovering either lights up the other.
+       Spots sit beside the zoom button, not in it: a link inside a button is invalid. */ -}}
+{{- $spots := index (.Page.Params.hotspots | default dict) (path.Base $src) -}}
+<figure class="evidence">
+  <div class="shot">
+    <button type="button" class="zoom" popovertarget="{{ $id }}" aria-label="Enlarge: {{ .PlainText }}">
+      <img src="{{ $src }}" alt="{{ .PlainText }}"{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }} loading="lazy" decoding="async">
+    </button>
+    {{- range $i, $_ := $spots }}
+    <a class="spot" href="#row-{{ add $i 1 }}" style="--x: {{ .x }}%; --y: {{ .y }}%; --w: {{ .w }}%; --h: {{ .h }}%"><span>{{ .label }}</span></a>
+    {{- end }}
+  </div>
+  {{- with $spots }}
+  <style>
+    {{- range $i, $_ := . }}{{ $n := add $i 1 }}
+    .doc-body:has(.spot:nth-of-type({{ $n }}):hover) tbody tr:nth-child({{ $n }}) { background: var(--spot-fill); }
+    .doc-body:has(tbody tr:nth-child({{ $n }}):hover) .spot:nth-of-type({{ $n }}) { outline-color: var(--accent); background: var(--spot-fill); }
+    .doc-body:has(tbody tr:nth-child({{ $n }}):hover) .spot:nth-of-type({{ $n }}) span { opacity: 1; }
+    {{- end }}
+  </style>
+  {{- end }}
+  <div class="lightbox" id="{{ $id }}" popover>
+    <button type="button" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="Close">
+      <img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
+    </button>
+  </div>
+  {{- with .PlainText }}<figcaption aria-hidden="true">{{ . }}</figcaption>{{ end }}
+</figure>
+{{- /**/ -}}

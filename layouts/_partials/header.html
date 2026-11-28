@@ -1,0 +1,12 @@
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="masthead-name" href="/"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
+    <nav aria-label="Sections">
+      <ol class="masthead-nav">
+        {{- range $i, $m := site.Menus.main }}
+        <li><a href="{{ $m.URL }}"{{ if eq $m.URL $.RelPermalink }} aria-current="page"{{ end }}><span class="num">{{ add $i 1 }}</span>{{ $m.Name }}</a></li>
+        {{- end }}
+      </ol>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,34 @@
+{{ define "main" }}
+<header class="cover">
+  <div class="wrap">
+    <h1 class="cover-title">{{ range split site.Title " " }}<span class="redact">{{ . }}</span> {{ end }}</h1>
+    <p class="cover-sub">{{ .Description }}</p>
+    <p class="cover-contact">
+      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+      <a href="https://github.com/{{ site.Params.github }}">github.com/{{ site.Params.github }}</a>
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="doc-body home">
+    {{ .Content }}
+  </div>
+
+  <section class="contents" aria-labelledby="contents">
+    <h2 id="contents">Contents</h2>
+    <ol>
+      {{- range $i, $m := site.Menus.main }}
+      {{- $p := site.GetPage (strings.TrimSuffix "/" $m.URL) }}
+      <li>
+        <a href="{{ $m.URL }}">
+          <span class="num">{{ add $i 1 }}</span>
+          <span class="contents-title">{{ $m.Name }}</span>
+          {{ with $p }}<span class="contents-desc">{{ .Description }}</span>{{ end }}
+        </a>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+</div>
+{{ end }}

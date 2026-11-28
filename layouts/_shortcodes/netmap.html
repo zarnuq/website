@@ -1,0 +1,65 @@
+{{- /* Homelab network diagram, hand-placed in a 960×520 viewBox. VM placement follows
+       the Proxmox server view; colours come from the page's CSS tokens. */ -}}
+<figure class="evidence netmap">
+  <div class="netmap-scroll" role="region" tabindex="0" aria-label="Network diagram">
+    <svg viewBox="0 0 960 520" role="img" aria-labelledby="netmap-t netmap-d">
+      <title id="netmap-t">Homelab network diagram</title>
+      <desc id="netmap-d">The internet reaches prox0, where the pfSense VM routes the lab network. prox0
+        uplinks to the Brocade ICX6450 switch, which connects prox1 through prox4. Kubernetes nodes run
+        on prox0 (cp1, w1), prox1 (cp2, w2) and prox3 (cp3, w3). prox1 also runs the NAS VM, prox2 the
+        NixOS services VM, prox3 the Windows and test VMs, and prox4 the game VM.</desc>
+
+      <g class="link">
+        <line x1="480" y1="48" x2="480" y2="96"/>
+        <line x1="480" y1="192" x2="480" y2="232"/>
+        <line x1="142" y1="272" x2="142" y2="312"/>
+        <line x1="367" y1="272" x2="367" y2="312"/>
+        <line x1="592" y1="272" x2="592" y2="312"/>
+        <line x1="817" y1="272" x2="817" y2="312"/>
+      </g>
+
+      <rect class="box" x="400" y="8" width="160" height="40"/>
+      <text x="480" y="28">Internet</text>
+      <text class="lbl" x="492" y="72">WAN · WireGuard</text>
+
+      <rect class="box" x="290" y="96" width="380" height="96"/>
+      <text class="start" x="306" y="120"><tspan class="host">prox0</tspan><tspan class="sub" dx="10">router node</tspan></text>
+      <g class="chip router"><rect x="306" y="140" width="120" height="32"/><text x="366" y="156">pfSense</text></g>
+      <g class="chip k8s"><rect x="438" y="140" width="96" height="32"/><text x="486" y="156">cp1</text></g>
+      <g class="chip k8s"><rect x="546" y="140" width="96" height="32"/><text x="594" y="156">w1</text></g>
+
+      <g class="switch"><rect x="40" y="232" width="880" height="40"/><text x="480" y="252">Brocade ICX6450 switch</text></g>
+
+      <rect class="box" x="40" y="312" width="205" height="148"/>
+      <text class="start host" x="56" y="336">prox1</text>
+      <g class="chip k8s"><rect x="56" y="356" width="82" height="28"/><text x="97" y="370">cp2</text></g>
+      <g class="chip k8s"><rect x="148" y="356" width="82" height="28"/><text x="189" y="370">w2</text></g>
+      <g class="chip"><rect x="56" y="394" width="82" height="28"/><text x="97" y="408">nas</text></g>
+
+      <rect class="box" x="265" y="312" width="205" height="148"/>
+      <text class="start host" x="281" y="336">prox2</text>
+      <g class="chip"><rect x="281" y="356" width="82" height="28"/><text x="322" y="370">nixos</text></g>
+
+      <rect class="box" x="490" y="312" width="205" height="148"/>
+      <text class="start host" x="506" y="336">prox3</text>
+      <g class="chip k8s"><rect x="506" y="356" width="82" height="28"/><text x="547" y="370">cp3</text></g>
+      <g class="chip k8s"><rect x="598" y="356" width="82" height="28"/><text x="639" y="370">w3</text></g>
+      <g class="chip"><rect x="506" y="394" width="82" height="28"/><text x="547" y="408">win</text></g>
+      <g class="chip"><rect x="598" y="394" width="82" height="28"/><text x="639" y="408">test</text></g>
+
+      <rect class="box" x="715" y="312" width="205" height="148"/>
+      <text class="start host" x="731" y="336">prox4</text>
+      <g class="chip"><rect x="731" y="356" width="82" height="28"/><text x="772" y="370">game</text></g>
+
+      <g class="legend">
+        <g class="chip k8s"><rect x="40" y="488" width="24" height="16"/></g>
+        <text class="start" x="74" y="496">Kubernetes node (cp control plane, w worker)</text>
+        <g class="chip router"><rect x="470" y="488" width="24" height="16"/></g>
+        <text class="start" x="504" y="496">Router VM</text>
+        <g class="chip"><rect x="620" y="488" width="24" height="16"/></g>
+        <text class="start" x="654" y="496">VM</text>
+      </g>
+    </svg>
+  </div>
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

@@ -12,6 +12,7 @@ description: "Teaching Assistant at Penn State IST, Red Team Member and Cloud Sy
 - Builds lab environments for malware workshops and red team workshops
 - Configures environments with **Ansible** and deploys them on **OpenStack via Heat templates**, backed by **Ceph** storage; the playbooks cut setup time for recurring workshops
 - Runs containerized club services on **Oracle Kubernetes Engine (OKE)** in Oracle Cloud Infrastructure
+- Works across the club's self-hosted stack: **Rancher**-managed Kubernetes with a **Harbor** registry, **MinIO** and **Rook/Ceph** storage, **Authentik** single sign-on and **Defguard** VPN, plus CTFd, SysReptor, Nextcloud and Wiki.js
 - Provisions and manages virtual machines for club workshops and competitive training sessions
 - Works with club leadership on the technical infrastructure behind training sessions and cyber events
 
@@ -31,7 +32,9 @@ description: "Teaching Assistant at Penn State IST, Red Team Member and Cloud Sy
 *Sep 2026 – Present*
 
 - Conducts authorized penetration tests for Penn State–affiliated organizations: one assessment completed, two underway
-- Performs reconnaissance, enumeration, exploitation, and privilege escalation against scoped targets, and delivers findings reports to stakeholders
+- Performs reconnaissance, enumeration, exploitation, and privilege escalation against scoped targets
+- Writes client-facing penetration test reports with CVSS-scored findings and remediation guidance
+- Ranked **#1951 globally on Hack The Box** (Nov 2026), with 24+ Hack The Box and TryHackMe environments completed: full attack chains against Linux, Windows, and Active Directory, from initial access to privilege escalation
 
 ## Center Associate
 

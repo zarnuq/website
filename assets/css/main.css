@@ -1,0 +1,811 @@
+/* Engagement-report look: white paper, black ink, one classification red.
+   Home opens on a red cover; results and page heads sit on full-bleed ink. */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+}
+
+:root {
+  --paper: #000000;
+  --ink: #d8d4cc;
+  --text: #bdb9b1;
+  --muted: #8c8982;
+  --rule: #2c2b29;
+  --red: #74303a;
+  /* --red is too dark for small text on black; bands reset this to --red */
+  --accent: #c27880;
+  --on-ink: #45423d;
+  --bar: var(--ink);
+  /* Link hover: a bar sweeps in behind the text, which flips to --sweep-text */
+  --sweep: var(--ink);
+  --sweep-text: var(--paper);
+  --spot-fill: rgb(194 120 128 / 0.16);
+  --gutter: clamp(16px, 5vw, 64px);
+  --measure: 62ch;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Bars use this: an ease-out spends its back half crawling about 1px a
+     frame across a 1000px bar, which reads as stutter */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  scrollbar-color: var(--ink) var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 "Archivo", system-ui, sans-serif;
+  font-stretch: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--red); color: var(--ink); }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--accent);
+}
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+code {
+  font-family: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  font-size: 0.88em;
+  background: #1a1a1a;
+  padding: 0.08em 0.3em;
+}
+
+.wrap {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Full-bleed ink band behind elements inside .wrap: the shadow paints to the
+   viewport edges and the clip keeps it from spilling above or below. */
+.doc-head,
+.home #key-results,
+.home #key-results + .table-wrap,
+.home #key-results + .table-wrap + p {
+  --bar: var(--red);
+  --accent: var(--red);
+  --sweep: var(--paper);
+  --sweep-text: var(--ink);
+  background: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+  color: var(--paper);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.75rem;
+}
+.skip:focus { left: 0.5rem; }
+
+.num {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* Masthead: a red rule across the top like a report's classification band.
+   On home it merges into the red cover. */
+
+.masthead { border-top: 6px solid var(--red); }
+
+.masthead-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.masthead-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.masthead-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+.masthead-nav a { text-decoration: none; }
+.masthead-nav .num { margin-right: 0.3em; font-size: 0.85em; }
+.masthead-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+body:has(.cover) .masthead {
+  background: var(--red);
+  border-top-color: var(--ink);
+  color: var(--ink);
+}
+body:has(.cover) .masthead-name { color: var(--ink); }
+body:has(.cover) .masthead-nav .num { color: inherit; opacity: 0.7; }
+body:has(.cover) .masthead-nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Cover (home): a red poster with the name as large as the page allows */
+
+.cover {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(86svh, 62rem);
+  padding-block: 3rem clamp(2.5rem, 7vh, 5rem);
+  background: var(--red);
+  color: var(--ink);
+}
+.cover > .wrap { width: 100%; }
+
+/* Ink on red so the ink bars genuinely hide the name while they cover it */
+.cover-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(4.25rem, 19vw, 16rem);
+  font-weight: 880;
+  letter-spacing: -0.035em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+.cover-title .redact { display: block; width: fit-content; }
+
+.cover-sub {
+  max-width: 34ch;
+  margin: 2rem 0 0;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.cover-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.1rem;
+}
+.cover a { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+.cover a:hover { color: var(--paper); text-decoration-color: var(--paper); }
+
+/* Document head (pages): full-bleed ink, section number in red */
+
+.doc-head {
+  padding-block: clamp(3rem, 10vh, 6.5rem) clamp(2.5rem, 6vh, 4rem);
+}
+.doc-head h1 {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(2.4rem, 10vw, 8rem);
+  font-weight: 880;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+.doc-head h1 .num { margin-right: 0.25em; }
+.abstract {
+  max-width: var(--measure);
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.4;
+  color: var(--on-ink);
+  text-wrap: pretty;
+}
+
+/* Document body */
+
+.doc-body {
+  padding-block: 1rem 5rem;
+  counter-reset: h2 fig;
+}
+
+.doc-body > * { max-width: var(--measure); }
+.doc-body > .table-wrap,
+.doc-body > .evidence { max-width: none; }
+
+.doc-body p,
+.doc-body ul,
+.doc-body ol { margin-block: 0 1rem; }
+.doc-body li { margin-bottom: 0.4rem; }
+.doc-body p,
+.doc-body li { text-wrap: pretty; }
+.doc-body li::marker { color: var(--muted); }
+
+.doc-body h2 {
+  margin: 4rem 0 1.25rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--ink);
+  color: var(--ink);
+  font-size: clamp(1.8rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.doc-body:not(.home) h2::before {
+  counter-increment: h2;
+  content: counter(sec) "." counter(h2);
+  margin-right: 0.5em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.doc-body h3 { margin: 2rem 0 0.5rem; color: var(--ink); font-size: 1.2rem; }
+
+.doc-body strong { color: var(--ink); font-weight: 700; }
+
+/* Body links get the redaction bar on hover. background-size is fine here:
+   the repaint is a few words of body text, not display type. */
+.doc-body a:not(.spot),
+.abstract a {
+  margin-inline: -0.08em;
+  padding-inline: 0.08em;
+  background: linear-gradient(var(--sweep), var(--sweep)) no-repeat left center / 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.35s var(--ease-out), color 0.2s, text-decoration-color 0.2s;
+}
+.doc-body a:not(.spot):hover,
+.doc-body a:not(.spot):focus-visible,
+.abstract a:hover,
+.abstract a:focus-visible {
+  background-size: 100% 100%;
+  color: var(--sweep-text);
+  text-decoration-color: transparent;
+}
+.doc-body a:hover strong,
+.doc-body a:focus-visible strong { color: inherit; }
+
+/* Tables: ruled report tables */
+
+.table-wrap {
+  overflow-x: auto;
+  margin-block: 1.5rem 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 0.65rem 1.25rem 0.65rem 0;
+  text-align: left;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--rule);
+}
+thead th {
+  border-bottom: 2px solid var(--ink);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Evidence figures */
+
+.evidence {
+  margin: 2rem 0 2.5rem;
+  counter-increment: fig;
+}
+.zoom img { border: 1px solid var(--rule); width: auto; max-height: 75vh; }
+
+/* Click-to-enlarge: the thumbnail and the popover's image are both buttons */
+.zoom,
+.lightbox button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.lightbox button { cursor: zoom-out; }
+.zoom:hover img { border-color: var(--accent); }
+
+/* Hotspots over a photo; the per-row pairing rules come from render-image.html */
+.shot { position: relative; width: fit-content; }
+.spot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: outline-color 0.2s, background-color 0.2s;
+}
+.spot:hover,
+.spot:focus-visible { outline-color: var(--accent); background: var(--spot-fill); }
+.spot span {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  padding: 0.2em 0.45em;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.spot:hover span,
+.spot:focus-visible span { opacity: 1; }
+tbody tr { transition: background-color 0.2s; }
+tbody tr:target { background: var(--spot-fill); scroll-margin-block: 35vh; }
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / 0.88); }
+.lightbox img { max-width: 96vw; max-height: 94vh; width: auto; height: auto; }
+/* Front matter `figures: aside`: each figure floats into the space right of the
+   text column, beside the section it opens */
+@media (min-width: 64rem) {
+  .figs-aside > .evidence {
+    float: right;
+    clear: right;
+    width: min(40%, 28rem);
+    margin: 0.25rem 0 1.5rem 2rem;
+  }
+  .figs-aside > .evidence .shot { width: auto; }
+  .figs-aside > .evidence .zoom img { width: 100%; height: auto; max-height: none; }
+  .figs-aside > h2 { clear: both; }
+}
+.evidence figcaption {
+  max-width: var(--measure);
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.evidence figcaption::before {
+  content: "Figure " counter(fig) ". ";
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Result-vs-average bars (shortcode versus.html) */
+.doc-body > .versus { max-width: var(--measure); }
+.versus-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.3rem 1rem;
+  margin-bottom: 1rem;
+}
+.versus-label { grid-row: span 2; align-self: center; color: var(--ink); font-weight: 700; }
+.versus-bar {
+  width: var(--v);
+  padding: 0.15em 0.5em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.versus-bar.ours { background: var(--ink); color: var(--paper); font-weight: 800; }
+.versus-bar.avg { background: var(--rule); color: var(--text); font-size: 0.9rem; }
+
+/* Network diagram (shortcode netmap.html); scrolls sideways rather than shrink
+   its text past reading size */
+.doc-body > .netmap { max-width: 60rem; }
+.netmap-scroll { overflow-x: auto; }
+.netmap svg { display: block; width: 100%; min-width: 38rem; height: auto; }
+.netmap text { fill: var(--text); font-size: 15px; text-anchor: middle; dominant-baseline: central; }
+.netmap .start { text-anchor: start; }
+.netmap .box { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.netmap .link { stroke: var(--muted); stroke-width: 2; }
+.netmap .host { fill: var(--ink); font-size: 17px; font-weight: 800; }
+.netmap .sub { fill: var(--muted); font-size: 13px; }
+.netmap .lbl { fill: var(--accent); font-size: 13px; text-anchor: start; }
+.netmap .chip rect { fill: var(--rule); }
+.netmap .chip text { font-family: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 13px; }
+.netmap .k8s rect { fill: var(--spot-fill); stroke: var(--accent); }
+.netmap .k8s text, .netmap .router text { fill: var(--ink); }
+.netmap .router rect { fill: var(--red); }
+.netmap .switch rect { fill: var(--ink); }
+.netmap .switch text { fill: var(--paper); font-weight: 800; }
+.netmap .legend text { fill: var(--muted); font-size: 13px; }
+
+/* Home sections. Selectors key off the heading ids Hugo generates from
+   content/_index.md. */
+
+.home { padding-top: 0; }
+
+.home h2,
+.contents h2 {
+  margin: 5rem 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 4px solid var(--ink);
+  color: var(--ink);
+  font-size: clamp(2.4rem, 6vw, 4.75rem);
+  font-weight: 880;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.home > h2:first-child { margin-top: clamp(3rem, 8vh, 5rem); }
+
+/* The summary's first paragraph is the lede */
+.home #summary + p {
+  max-width: 34ch;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.3;
+}
+
+/* Key results: placements on a full-bleed ink band */
+
+.home #key-results {
+  margin: 5rem 0 0;
+  padding-top: clamp(3.5rem, 9vh, 6rem);
+  border-top: 0;
+  color: var(--paper);
+}
+.home #key-results + .table-wrap { margin: 0; padding-block: 1rem; }
+.home #key-results + .table-wrap + p {
+  max-width: none;
+  margin: 0;
+  padding-block: 1rem clamp(3.5rem, 9vh, 6rem);
+  font-size: 1.15rem;
+}
+
+.home #key-results + .table-wrap thead { display: none; }
+.home #key-results + .table-wrap td {
+  padding-block: 0.5rem;
+  border-bottom-color: rgb(0 0 0 / 0.15);
+  vertical-align: middle;
+}
+.home #key-results + .table-wrap td:first-child {
+  width: 1%;
+  padding-right: clamp(1.25rem, 5vw, 4rem);
+  white-space: nowrap;
+}
+.home #key-results + .table-wrap td:first-child strong {
+  display: inline-block;
+  color: var(--paper);
+  font-size: clamp(3rem, 10vw, 8.5rem);
+  font-weight: 880;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.home #key-results + .table-wrap tr:first-child td:first-child strong { color: var(--red); }
+.home #key-results + .table-wrap td:last-child {
+  color: var(--on-ink);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  line-height: 1.3;
+}
+
+/* Roles strip */
+
+.home #roles + ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2rem;
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+.home #roles + ul li {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 4px solid var(--red);
+  color: var(--muted);
+  line-height: 1.45;
+}
+.home #roles + ul strong {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Selected work and contents: a bar sweeps behind the name on hover,
+   the redaction motif run in reverse. */
+
+.home #selected-work + ul { padding: 0; list-style: none; max-width: none; }
+.home #selected-work + ul li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  margin: 0;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.home #selected-work + ul a {
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-decoration: none;
+}
+.home #selected-work + ul a:hover { color: inherit; }
+.home #selected-work + ul a { background: none; }
+.home #selected-work + ul strong { font-weight: 850; }
+
+.home #selected-work + ul strong,
+.contents-title {
+  margin-inline: -0.08em;
+  padding-inline: 0.08em;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left center / 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.45s var(--ease-out), color 0.2s;
+}
+.home #selected-work + ul a:hover strong,
+.home #selected-work + ul a:focus-visible strong,
+.contents a:hover .contents-title,
+.contents a:focus-visible .contents-title {
+  background-size: 100% 100%;
+  color: var(--paper);
+}
+
+/* Contents: the site's table of contents */
+
+.contents { padding-block: 0 6rem; }
+.contents ol { margin: 0; padding: 0; list-style: none; }
+.contents a {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(10rem, 22rem) 1fr;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.contents a:hover { color: inherit; }
+.contents .num,
+.contents-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+.contents-title { color: var(--ink); }
+.contents-desc { color: var(--muted); }
+
+/* Running footer: ink, with the contact links as the last big statement */
+
+.runfoot { --accent: var(--red); background: var(--ink); color: var(--on-ink); }
+.runfoot-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem 2rem;
+  padding-block: clamp(3.5rem, 9vh, 6rem) 2rem;
+  font-size: 0.9rem;
+}
+.runfoot p { margin: 0; }
+.runfoot p:first-child { color: var(--paper); font-weight: 700; }
+.runfoot p.runfoot-links {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: clamp(2.5rem, 7vh, 4.5rem);
+  font-size: clamp(1.75rem, 5.5vw, 4.5rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.runfoot-links a {
+  width: fit-content;
+  color: var(--paper);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+.runfoot-links a:hover { color: var(--red); }
+
+/* Motion, all in the report's vocabulary: redaction bars lift off the name,
+   page titles and placements; rules draw in; evidence is scanned in; pages
+   wipe into each other. Every resting state is uncovered, so no animation
+   means nothing is hidden. Only transform and opacity animate on big type:
+   anything else repaints 16rem glyphs every frame. */
+
+.redact,
+.home #key-results + .table-wrap td:first-child strong { position: relative; }
+.doc-head .redact { display: inline-block; }
+
+/* The bar is an overlay, so it hides whatever is under it */
+.redact::after,
+.home #key-results + .table-wrap td:first-child strong::after {
+  content: "";
+  position: absolute;
+  inset: 0.02em -0.04em;
+  background: var(--bar);
+  transform: scaleX(0);
+  transform-origin: right;
+  pointer-events: none;
+}
+
+/* Reading progress: a bar along the top edge that fills as you scroll */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: 6px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+body:has(.cover)::before { background: var(--paper); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @view-transition { navigation: auto; }
+
+  /* Page change: the new page wipes in over the old one, left to right */
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: wipe-in 0.5s var(--ease-in-out) both; }
+
+  .redact::after,
+  .home #key-results + .table-wrap td:first-child strong::after {
+    animation: declassify 0.7s var(--ease-in-out) 0.2s both;
+  }
+  .redact:nth-child(2 of .redact)::after { animation-delay: 0.35s; }
+  .redact:nth-child(3 of .redact)::after { animation-delay: 0.5s; }
+  .redact:nth-child(n+4 of .redact)::after { animation-delay: 0.65s; }
+
+  /* The cover copy arrives once the name bars are done */
+  .cover-sub,
+  .cover-contact { animation: rise 0.8s var(--ease-out) 1.2s both; }
+  .cover-contact { animation-delay: 1.3s; }
+
+  /* Without scroll timelines the results lift on load, staggered */
+  .home #key-results + .table-wrap tr:nth-child(1) strong::after { animation-delay: 0.7s; }
+  .home #key-results + .table-wrap tr:nth-child(2) strong::after { animation-delay: 0.8s; }
+  .home #key-results + .table-wrap tr:nth-child(3) strong::after { animation-delay: 0.9s; }
+  .home #key-results + .table-wrap tr:nth-child(4) strong::after { animation-delay: 1s; }
+  .home #key-results + .table-wrap tr:nth-child(5) strong::after { animation-delay: 1.1s; }
+  .home #key-results + .table-wrap tr:nth-child(n+6) strong::after { animation-delay: 1.2s; }
+
+  @supports (animation-timeline: view()) {
+    body::before { animation: grow linear both; animation-timeline: scroll(root); }
+
+    /* Each placement declassifies as it scrolls into view. The timeline is
+       named on the element because the bar is a pseudo-element. */
+    .home #key-results + .table-wrap td:first-child strong { view-timeline: --row; }
+    .home #key-results + .table-wrap tr:nth-child(n) td:first-child strong::after {
+      animation-delay: 0s;
+      animation-timing-function: linear;
+      animation-timeline: --row;
+      animation-range: entry 70% cover 45%;
+    }
+
+    /* Top rules on home headings and roles draw across as they arrive; the
+       static border goes transparent and a scaled bar stands in for it */
+    .home h2:not(#key-results),
+    .contents h2,
+    .home #roles + ul li { position: relative; border-top-color: transparent; }
+    .home h2:not(#key-results)::before,
+    .contents h2::before,
+    .home #roles + ul li::before {
+      content: "";
+      position: absolute;
+      inset: -4px 0 auto;
+      height: 4px;
+      background: var(--ink);
+      transform-origin: left;
+      animation: grow linear both;
+    }
+
+    .home h2:not(#key-results),
+    .contents h2 { view-timeline: --head; }
+    .home h2:not(#key-results)::before,
+    .contents h2::before { animation-timeline: --head; animation-range: entry 40% cover 35%; }
+
+    /* Role rules draw one after another off the list's timeline */
+    .home #roles + ul { view-timeline: --roles; }
+    .home #roles + ul li::before {
+      background: var(--red);
+      animation-timeline: --roles;
+      animation-range: entry 30% cover 40%;
+    }
+    .home #roles + ul li:nth-child(2)::before { animation-range: entry 45% cover 45%; }
+    .home #roles + ul li:nth-child(3)::before { animation-range: entry 60% cover 50%; }
+    .home #roles + ul li:nth-child(n+4)::before { animation-range: entry 75% cover 55%; }
+
+    /* Work rows and contents rows slide in from the left */
+    .home #selected-work + ul li,
+    .contents li {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 25%;
+    }
+
+    /* Evidence figures are scanned in top to bottom */
+    .zoom img {
+      animation: scan linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    /* Comparison bars fill in from the left */
+    .versus-bar {
+      animation: wipe-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+}
+
+@keyframes declassify {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.6em); }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-2.5rem); }
+}
+@keyframes scan {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes wipe-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Narrow screens */
+
+@media (max-width: 40rem) {
+  .masthead-nav { gap: 0.25rem 1rem; font-size: 0.9rem; }
+  .cover { min-height: 0; padding-top: 4rem; }
+  .home #selected-work + ul li { grid-template-columns: 1fr; }
+  .contents a { grid-template-columns: 2.75rem 1fr; }
+  .contents-desc { grid-column: 2; }
+  .runfoot-inner { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .masthead nav, .skip { display: none; }
+  .doc-body > * { max-width: none; }
+  .cover, .runfoot, .doc-head,
+  .home #key-results, .home #key-results + .table-wrap, .home #key-results + .table-wrap + p {
+    background: none; box-shadow: none; color: #000;
+  }
+}

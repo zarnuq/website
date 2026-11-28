@@ -15,7 +15,7 @@ Started Fall 2025 · Second-year student · Expected graduation May 2028 · **GP
 
 - **Order of the Sword & Shield** National Honor Society
 - **Robert C. Jubelirer Trustee Scholarship**, College of IST (2026–2027) — competitive, merit-based, endowed by Senator & Judge Robert and Renee Jubelirer
-- **Dean's List** — Fall 2025, Spring 2026
+- **Dean's List** — Fall 2025, Spring 2026, Summer 2026
 
 ## Most relevant coursework
 

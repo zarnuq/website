@@ -1,0 +1,13 @@
+{{- /* Bars from front matter `versus`: each row sets our result against the national
+       average on the same 0–max scale. */ -}}
+<figure class="evidence versus">
+  {{- range .Page.Params.versus }}
+  {{- $max := float .max }}
+  <div class="versus-row">
+    <span class="versus-label">{{ .label }}</span>
+    <span class="versus-bar ours" style="--v: {{ div (mul .ours 100.0) $max }}%">{{ lang.FormatNumber (cond (eq (math.Floor .ours) (float .ours)) 0 1) .ours }}{{ .unit }}</span>
+    <span class="versus-bar avg" style="--v: {{ div (mul .avg 100.0) $max }}%">avg {{ lang.FormatNumber (cond (eq (math.Floor .avg) (float .avg)) 0 1) .avg }}{{ .unit }}</span>
+  </div>
+  {{- end }}
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

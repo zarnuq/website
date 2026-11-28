@@ -1,0 +1,6 @@
+{{- /* A page's section number is its position in the main menu, so the menu order in hugo.toml is the report's table of contents. */ -}}
+{{- $n := 0 -}}
+{{- range $i, $m := site.Menus.main -}}
+  {{- if eq $m.URL $.RelPermalink }}{{ $n = add $i 1 }}{{ end -}}
+{{- end -}}
+{{- return $n -}}

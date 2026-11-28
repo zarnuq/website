@@ -1,31 +1,15 @@
 baseURL = 'https://milesalford.org/'
 locale = 'en-us'
 title = 'Miles Alford'
-theme = 'ananke'
 
 [params]
   description = 'Cybersecurity student at Penn State. Red teamer, CTF competitor, cloud infrastructure.'
-  background_color_class = 'bg-black'
-  custom_css = ['custom.css']
-  disable_share = true
-  mainSections = ['posts']
+  email = 'mta5459@psu.edu'
+  github = 'zarnuq'
 
-[params.ananke]
-  show_recent_posts = false
-
-[params.ananke.home]
-  content_alignment = 'left'
-
-[params.ananke.social.follow]
-  new_window_icon = false
-  networks = ['github', 'email']
-
-[params.ananke.social.github]
-  username = 'zarnuq'
-
-[params.ananke.social.email]
-  profilelink = 'mailto:mta5459@psu.edu'
-
+# Lets render-image.html emit a <figure> without an enclosing <p>
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
 
 # No blog posts or tags yet — suppress empty taxonomy pages
 [taxonomies]
