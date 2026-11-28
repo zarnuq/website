@@ -632,6 +632,14 @@ tbody tr:target { background: var(--spot-fill); scroll-margin-block: 35vh; }
 
 .redact,
 .home #key-results + .table-wrap td:first-child strong { position: relative; }
+/* The title's 0.9 line-height box stops short of descenders, so pad it out to
+   the full glyph height (the bar fills the padding box) and cancel the padding
+   with margins so line spacing doesn't move */
+.doc-head .redact {
+  display: inline-block;
+  padding-block: 0.08em 0.24em;
+  margin-block: -0.08em -0.24em;
+}
 
 /* The bar is an overlay, so it hides whatever is under it */
 .redact::after,

@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="wrap">
   <header class="doc-head">
-    <h1>{{ .Title }}</h1>
+    <h1>{{ range split .Title " " }}<span class="redact">{{ . }}</span> {{ end }}</h1>
     {{ with .Description }}<p class="abstract">{{ . }}</p>{{ end }}
   </header>
   <div class="doc-body{{ with .Params.figures }} figs-{{ . }}{{ end }}">
