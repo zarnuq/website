@@ -4,7 +4,7 @@
     <nav aria-label="Sections">
       <ol class="masthead-nav">
         {{- range $i, $m := site.Menus.main }}
-        <li><a href="{{ $m.URL }}"{{ if eq $m.URL $.RelPermalink }} aria-current="page"{{ end }}><span class="num">{{ add $i 1 }}</span>{{ $m.Name }}</a></li>
+        <li><a href="{{ $m.URL }}"{{ if eq $m.URL $.RelPermalink }} aria-current="page"{{ end }}>{{ $m.Name }}</a></li>
         {{- end }}
       </ol>
     </nav>

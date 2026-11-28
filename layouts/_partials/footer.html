@@ -1,8 +1,7 @@
-{{ $n := partial "section-number.html" . }}
 <footer class="runfoot">
   <div class="wrap runfoot-inner">
     <p>{{ site.Title }}</p>
-    <p>{{ if .IsHome }}{{ else if $n }}Section {{ $n }} of {{ len site.Menus.main }}: {{ .Title }}{{ else }}{{ .Title }}{{ end }}</p>
+    <p>{{ if not .IsHome }}{{ .Title }}{{ end }}</p>
     <p class="runfoot-links">
       <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
       <a href="https://github.com/{{ site.Params.github }}">github.com/{{ site.Params.github }}</a>

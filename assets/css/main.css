@@ -83,7 +83,6 @@ code {
 
 /* Full-bleed ink band behind elements inside .wrap: the shadow paints to the
    viewport edges and the clip keeps it from spilling above or below. */
-.doc-head,
 .home #key-results,
 .home #key-results + .table-wrap,
 .home #key-results + .table-wrap + p {
@@ -107,15 +106,15 @@ code {
 }
 .skip:focus { left: 0.5rem; }
 
-.num {
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
+/* Masthead: a red classification band that runs straight into the red cover
+   on home and the red page head everywhere else. */
+
+.masthead {
+  --accent: var(--ink);
+  border-top: 6px solid var(--ink);
+  background: var(--red);
+  color: var(--ink);
 }
-
-/* Masthead: a red rule across the top like a report's classification band.
-   On home it merges into the red cover. */
-
-.masthead { border-top: 6px solid var(--red); }
 
 .masthead-inner {
   display: flex;
@@ -143,7 +142,6 @@ code {
   font-size: 0.95rem;
 }
 .masthead-nav a { text-decoration: none; }
-.masthead-nav .num { margin-right: 0.3em; font-size: 0.85em; }
 .masthead-nav a[aria-current="page"] {
   color: var(--ink);
   font-weight: 700;
@@ -151,22 +149,14 @@ code {
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
 }
-
-body:has(.cover) .masthead {
-  background: var(--red);
-  border-top-color: var(--ink);
-  color: var(--ink);
-}
-body:has(.cover) .masthead-name { color: var(--ink); }
-body:has(.cover) .masthead-nav .num { color: inherit; opacity: 0.7; }
-body:has(.cover) .masthead-nav a:hover { color: var(--ink); text-decoration: underline; }
+.masthead-nav a:hover { color: var(--ink); text-decoration: underline; }
 
 /* Cover (home): a red poster with the name as large as the page allows */
 
 .cover {
   display: flex;
   align-items: flex-end;
-  min-height: min(86svh, 62rem);
+  min-height: min(62svh, 44rem);
   padding-block: 3rem clamp(2.5rem, 7vh, 5rem);
   background: var(--red);
   color: var(--ink);
@@ -204,27 +194,34 @@ body:has(.cover) .masthead-nav a:hover { color: var(--ink); text-decoration: und
 .cover a { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 .cover a:hover { color: var(--paper); text-decoration-color: var(--paper); }
 
-/* Document head (pages): full-bleed ink, section number in red */
+/* Document head (pages): full-bleed red like the home cover, same shadow-and-clip
+   trick as the ink bands */
 
 .doc-head {
+  --accent: var(--ink);
+  --sweep: var(--ink);
+  --sweep-text: var(--red);
   padding-block: clamp(3rem, 10vh, 6.5rem) clamp(2.5rem, 6vh, 4rem);
+  background: var(--red);
+  box-shadow: 0 0 0 100vmax var(--red);
+  clip-path: inset(0 -100vmax);
+  color: var(--ink);
 }
 .doc-head h1 {
   margin: 0;
-  color: var(--paper);
+  color: var(--ink);
   font-size: clamp(1.75rem, 7vw, 5.5rem);
   font-weight: 880;
   letter-spacing: -0.035em;
   line-height: 0.9;
   text-wrap: balance;
 }
-.doc-head h1 .num { margin-right: 0.25em; }
 .abstract {
   max-width: var(--measure);
   margin: 1.5rem 0 0;
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   line-height: 1.4;
-  color: var(--on-ink);
+  color: var(--ink);
   text-wrap: pretty;
 }
 
@@ -232,7 +229,7 @@ body:has(.cover) .masthead-nav a:hover { color: var(--ink); text-decoration: und
 
 .doc-body {
   padding-block: 1rem 5rem;
-  counter-reset: h2 fig;
+  counter-reset: fig;
 }
 
 .doc-body > * { max-width: var(--measure); }
@@ -245,25 +242,18 @@ body:has(.cover) .masthead-nav a:hover { color: var(--ink); text-decoration: und
 .doc-body li { margin-bottom: 0.4rem; }
 .doc-body p,
 .doc-body li { text-wrap: pretty; }
-.doc-body li::marker { color: var(--muted); }
+.doc-body li::marker { color: var(--accent); }
 
 .doc-body h2 {
   margin: 4rem 0 1.25rem;
   padding-top: 1rem;
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--red);
   color: var(--ink);
   font-size: clamp(1.35rem, 2.7vw, 1.9rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;
   text-wrap: balance;
-}
-.doc-body:not(.home) h2::before {
-  counter-increment: h2;
-  content: counter(sec) "." counter(h2);
-  margin-right: 0.5em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
 }
 .doc-body h3 { margin: 2rem 0 0.5rem; color: var(--ink); font-size: 1.2rem; }
 
@@ -587,7 +577,7 @@ tbody tr:target { background: var(--spot-fill); scroll-margin-block: 35vh; }
 .contents ol { margin: 0; padding: 0; list-style: none; }
 .contents a {
   display: grid;
-  grid-template-columns: 3.5rem minmax(10rem, 22rem) 1fr;
+  grid-template-columns: minmax(10rem, 22rem) 1fr;
   gap: 0.25rem 1.5rem;
   align-items: baseline;
   padding-block: 1rem;
@@ -595,7 +585,6 @@ tbody tr:target { background: var(--spot-fill); scroll-margin-block: 35vh; }
   text-decoration: none;
 }
 .contents a:hover { color: inherit; }
-.contents .num,
 .contents-title {
   font-size: clamp(1.15rem, 1.8vw, 1.6rem);
   font-weight: 850;
@@ -635,15 +624,14 @@ tbody tr:target { background: var(--spot-fill); scroll-margin-block: 35vh; }
 }
 .runfoot-links a:hover { color: var(--red); }
 
-/* Motion, all in the report's vocabulary: redaction bars lift off the name,
-   page titles and placements; rules draw in; evidence is scanned in; pages
-   wipe into each other. Every resting state is uncovered, so no animation
-   means nothing is hidden. Only transform and opacity animate on big type:
+/* Motion, all in the report's vocabulary: redaction bars lift off the name
+   and placements; rules draw in; evidence is scanned in; pages wipe into
+   each other. Every resting state is uncovered, so no animation means
+   nothing is hidden. Only transform and opacity animate on big type:
    anything else repaints 16rem glyphs every frame. */
 
 .redact,
 .home #key-results + .table-wrap td:first-child strong { position: relative; }
-.doc-head .redact { display: inline-block; }
 
 /* The bar is an overlay, so it hides whatever is under it */
 .redact::after,
@@ -664,12 +652,11 @@ body::before {
   inset: 0 0 auto;
   z-index: 10;
   height: 6px;
-  background: var(--ink);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
 }
-body:has(.cover)::before { background: var(--paper); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -799,8 +786,7 @@ body:has(.cover)::before { background: var(--paper); }
   .masthead-nav { gap: 0.25rem 1rem; font-size: 0.9rem; }
   .cover { min-height: 0; padding-top: 4rem; }
   .home #selected-work + ul li { grid-template-columns: 1fr; }
-  .contents a { grid-template-columns: 2.75rem 1fr; }
-  .contents-desc { grid-column: 2; }
+  .contents a { grid-template-columns: 1fr; }
   .runfoot-inner { grid-template-columns: 1fr; }
 }
 

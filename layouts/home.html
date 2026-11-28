@@ -22,7 +22,6 @@
       {{- $p := site.GetPage (strings.TrimSuffix "/" $m.URL) }}
       <li>
         <a href="{{ $m.URL }}">
-          <span class="num">{{ add $i 1 }}</span>
           <span class="contents-title">{{ $m.Name }}</span>
           {{ with $p }}<span class="contents-desc">{{ .Description }}</span>{{ end }}
         </a>
