@@ -67,7 +67,7 @@ and running `nixos-rebuild switch`.
 - Some apps run as **Podman** containers managed by NixOS, alongside native services
 - **sops-nix** keeps every secret (API tokens, OIDC keys, app credentials) encrypted with age in the config, decrypted only on the host at activation
 
-![Homepage dashboard: infrastructure, media, monitoring, project, arr-suite and utility services with live status](/images/homelab/homepage-dashboard.png)
+![Homepage dashboard: infrastructure, media, monitoring, project and utility services with live status, one column redacted](/images/homelab/homepage-dashboard.png)
 
 ## The Kubernetes cluster
 
