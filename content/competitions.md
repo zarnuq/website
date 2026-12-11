@@ -1,6 +1,6 @@
 ---
 title: "Competitions"
-description: "CTF and cyber defense results — 1st place SillyCTF 2, 3rd at CyberSeed, 4th nationally in NCL Spring 2026, and 20+ events with Penn State CCSO."
+description: "CTF and cyber defense results — 1st place NCRC-U Collegiate CTF and SillyCTF 2, 3rd at CyberSeed, 4th nationally in NCL Spring 2026, and 20+ events with Penn State CCSO."
 # NCL Fall 2026 team result against the national average, drawn by the `versus` shortcode
 versus:
   - { label: Score, ours: 3000, avg: 1427, max: 3000 }
@@ -16,6 +16,7 @@ Energy (DOE) CyberForce Competition.
 
 | Event | Result |
 |---|---|
+| NCRC-U Collegiate CTF: Operation Horizon's Edge (Fall 2026) | **1st Place** (team) — **2nd** individually; our team held the top three individual spots |
 | SillyCTF 2 (2026) | **1st Place** |
 | AWS Jam, AWS Student Builder Group @ Penn State (Spring 2026) | **1st Place** (team CCSO) |
 | CyberSeed (Fall 2026) | **3rd Place** — won prize money |
@@ -61,7 +62,7 @@ The team placed 6th of 12 and was the **only team to complete the red team-focus
 
 ## Also competed
 
-NCRC (Fall 2026) · eCitadel 2026 · Department of Energy (DOE) CyberFire CTF 2025 · NCL Fall 2025 · BuckeyeCTF 2025 ·
+eCitadel 2026 · Department of Energy (DOE) CyberFire CTF 2025 · NCL Fall 2025 · BuckeyeCTF 2025 ·
 Securinets CTF 2025 · LACTF · BearcatCTF 2026 · picoCTF 2026 · MetaCTF monthly CTFs
 
 ## CyberPatriot
