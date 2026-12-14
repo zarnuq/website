@@ -150,6 +150,109 @@ code {
   text-decoration-thickness: 2px;
 }
 .masthead-nav a:hover { color: var(--ink); text-decoration: underline; }
+.masthead-contact { display: none; }
+
+/* Wide screens: the masthead becomes a sticky red sidebar that runs into the
+   red cover and page heads. Main is clipped so the full-bleed bands' 100vmax
+   shadows stop at the sidebar instead of painting over it. */
+@media screen and (min-width: 64rem) {
+  body {
+    --sidebar: clamp(13rem, 16vw, 17rem);
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: 100svh;
+  }
+  .masthead {
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100svh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    border-top: 0;
+    /* Black index column; red only marks the opening rule and the current page */
+    background: var(--paper);
+    box-shadow: inset -1px 0 0 var(--rule);
+    view-transition-name: masthead;
+  }
+  .masthead-inner {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0;
+    min-height: 100%;
+    padding: 2.25rem 1.75rem 2rem;
+  }
+
+  /* The name, stacked in the cover's expanded black weight */
+  .masthead-name {
+    width: min-content;
+    font-size: clamp(1.6rem, 2.1vw, 2rem);
+    font-weight: 880;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    line-height: 0.88;
+    text-transform: uppercase;
+  }
+  .masthead-name:hover { color: var(--accent); }
+
+  /* The index: ruled like the report tables, opened by a heavy red rule */
+  .masthead nav {
+    margin-top: clamp(2rem, 7vh, 4rem);
+    border-top: 4px solid var(--red);
+  }
+  .masthead-nav {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .masthead-nav li { border-bottom: 1px solid var(--rule); }
+  .masthead-nav a,
+  .masthead-nav a[aria-current="page"] {
+    display: block;
+    margin-inline: -0.4rem;
+    padding: 0.55rem 0.4rem;
+    color: var(--muted);
+    text-decoration: none;
+    background: linear-gradient(var(--red), var(--red)) no-repeat left center / 0% 100%;
+    transition: background-size 0.4s var(--ease-out), color 0.2s;
+  }
+  /* Hover sweeps the red bar in; the current page sits under it */
+  .masthead-nav a:hover,
+  .masthead-nav a:focus-visible,
+  .masthead-nav a[aria-current="page"] {
+    background-size: 100% 100%;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .masthead-nav a[aria-current="page"] { font-weight: 850; }
+  .masthead :focus-visible { outline-color: var(--accent); }
+
+  /* Contact sits at the foot of the sidebar */
+  .masthead-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: auto 0 0;
+    padding-top: 2rem;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+  .masthead-contact a {
+    width: fit-content;
+    color: var(--muted);
+    text-decoration-color: var(--red);
+  }
+  .masthead-contact a:hover { color: var(--ink); }
+  main,
+  .runfoot { grid-column: 2; min-width: 0; }
+  main { overflow-x: clip; }
+}
 
 /* Cover (home): a red poster with the name as large as the page allows */
 
@@ -673,6 +776,10 @@ body::before {
   /* Page change: the new page wipes in over the old one, left to right */
   ::view-transition-old(root) { animation: none; }
   ::view-transition-new(root) { animation: wipe-in 0.5s var(--ease-in-out) both; }
+  /* The sidebar stays put while the page wipes beside it */
+  ::view-transition-group(masthead),
+  ::view-transition-old(masthead),
+  ::view-transition-new(masthead) { animation: none; }
 
   .redact::after,
   .home #key-results + .table-wrap td:first-child strong::after {
